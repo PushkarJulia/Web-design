@@ -43,7 +43,7 @@ function escapeHTML(value) {
     })[char]);
 }
 
-/* SVG-іконка серця */
+/* іконка серця */
 const HEART = `
     <svg viewBox="0 0 24 24">
         <path d="M12 21C4 14 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 6-10 13z"/>
