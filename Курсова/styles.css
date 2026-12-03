@@ -1,0 +1,1103 @@
+/* основні кольори та параметри сайту */
+:root {
+    --orange: #dd9446;
+    --brown: #ae6b3a;
+    --beige: #f5e1c2;
+    --bg: #fbf7f0;
+    --muted: #7a6a5a;
+    --line: #eadfce;
+    --radius: 16px;
+    --shadow: 0 6px 24px rgba(60, 35, 10, 0.08);
+}
+
+/* загальні налаштування сторінки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--brown);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* оформлення посилань */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* налаштування зображень */
+img {
+    display: block;
+}
+
+/* налаштування шрифту для елементів форм */
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* приховування елементів */
+.hidden {
+    display: none !important;
+}
+
+/* перемикання між сторінками */
+.page {
+    display: none;
+    min-height: 60vh;
+}
+
+.page.active {
+    display: block;
+}
+
+/* оформлення шапки сайту */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 70px;
+    padding: 0 40px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+/* розташування навігаційного меню */
+.nav {
+    display: flex;
+    gap: 6px;
+}
+
+/* оформлення посилань меню */
+.nav-link {
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+/* оформлення активного посилання та ефект наведення */
+.nav-link:hover,
+.nav-link.active {
+    background: var(--beige);
+    color: var(--brown);
+}
+
+/* оформлення логотипа */
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--brown);
+}
+
+/* розташування іконок */
+.icons {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+/* оформлення кнопок-іконок */
+.icon-link {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ефект наведення на іконки */
+.icon-link:hover {
+    background: var(--beige);
+}
+
+/* розмір і колір іконок */
+.icon-link svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--brown);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* лічильники товарів */
+.badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--orange);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
+
+/* основне оформлення кнопок */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* зміна кольору кнопки при наведенні */
+.btn:hover {
+    background: var(--brown);
+}
+
+/* кнопка на всю ширину */
+.btn-full {
+    width: 100%;
+}
+
+/* додаткова кнопка */
+.btn-secondary {
+    background: var(--muted);
+}
+
+/* основний блок слайдера */
+.slider {
+    position: relative;
+    height: 460px;
+    overflow: hidden;
+    background: var(--orange);
+}
+
+/* налаштування окремих слайдів */
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* відображення активного слайда */
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* розміщення зображення на весь слайд */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* оформлення тексту на слайдері */
+.caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 12%;
+    color: white;
+    background: rgba(30, 15, 5, 0.55);
+}
+
+/* заголовок слайда */
+.caption h2 {
+    font-size: clamp(26px, 5vw, 46px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+/* текст слайда */
+.caption p {
+    font-size: 17px;
+    opacity: 0.95;
+}
+
+/* оформлення кнопок слайдера */
+.caption .btn {
+    width: 220px;
+    padding: 12px 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* кнопки перемикання слайдів */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--brown);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* ефект наведення на кнопки слайдера */
+.arrow:hover {
+    background: white;
+}
+
+/* розташування кнопки попереднього слайда */
+#prev {
+    left: 18px;
+}
+
+/* розташування кнопки наступного слайда */
+#next {
+    right: 18px;
+}
+
+/* розташування швидких категорій */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px 20px 0;
+}
+
+/* оформлення кнопок категорій */
+.chip {
+    padding: 8px 20px;
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: white;
+    color: var(--brown);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* оформлення активної категорії та ефект наведення */
+.chip:hover,
+.chip.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+}
+
+/* інформаційний блок */
+.info {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 50px 20px 30px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* обмеження ширини основного вмісту */
+.wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* заголовки секцій */
+.section-title {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 26px;
+    color: var(--brown);
+}
+
+/* відступ заголовка в інформаційному блоці */
+.info .section-title {
+    margin-bottom: 14px;
+}
+
+/* сітка категорій одягу */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+/* картки категорій */
+.category {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* ефект наведення на картки категорій */
+.category:hover {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 2px var(--orange);
+}
+
+/* зображення категорій */
+.category img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+/* назви категорій */
+.category span {
+    display: block;
+    padding: 14px 16px 18px;
+    background: white;
+    color: var(--brown);
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* сітка переваг магазину */
+.advantages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* картки переваг */
+.adv {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+}
+
+/* заголовки карток переваг */
+.adv h3 {
+    color: var(--brown);
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+/* текст карток переваг */
+.adv p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* сітка карток товарів */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+/* оформлення карток товарів */
+.card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* ефект наведення на картки товарів */
+.card:hover {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 2px var(--orange);
+}
+
+/* блок із зображенням товару */
+.card-img {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    background: var(--beige);
+}
+
+/* зображення товарів */
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* кнопка додавання товару в обране */
+.card-fav {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+}
+
+/* розмір і вигляд іконки обраного */
+.card-fav svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: var(--brown);
+    stroke-width: 2;
+    margin: auto;
+}
+
+/* активна іконка обраного */
+.card-fav.active svg {
+    fill: var(--orange);
+    stroke: var(--orange);
+}
+
+/* інформація всередині картки товару */
+.card-body {
+    padding: 14px 16px 18px;
+}
+
+/* додаткова інформація про товар */
+.card-body small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* назва товару */
+.card-body h4 {
+    font-size: 15px;
+    margin: 2px 0 6px;
+}
+
+/* ціна товару */
+.card .price {
+    color: var(--brown);
+    font-weight: 700;
+}
+
+/* форма входу та реєстрації */
+.auth {
+    max-width: 420px;
+    margin: 50px auto;
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* перемикач між входом і реєстрацією */
+.tabs {
+    display: flex;
+    margin-bottom: 20px;
+    background: var(--beige);
+    border-radius: 25px;
+    padding: 4px;
+}
+
+/* кнопки перемикання форм */
+.tab {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 22px;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* активна кнопка форми */
+.tab.active {
+    background: var(--orange);
+    color: white;
+}
+
+/* підписи полів форми */
+.form label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* поля введення форми */
+.form input,
+.form select,
+.form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    outline: none;
+}
+
+/* виділення активного поля форми */
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    border-color: var(--orange);
+}
+
+/* повідомлення про помилки */
+.error {
+    color: #d33;
+    font-size: 13px;
+    margin-top: 10px;
+    min-height: 18px;
+}
+
+/* основний блок каталогу */
+.catalog {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+}
+
+/* заголовок каталогу */
+.catalog h1 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* панель пошуку та сортування */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+/* поля пошуку та сортування */
+.toolbar input,
+.toolbar select {
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: white;
+    outline: none;
+}
+
+/* налаштування поля пошуку */
+.toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* виділення активних полів панелі */
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: var(--orange);
+}
+
+/* кнопки фільтрації каталогу */
+.chip-btn {
+    padding: 11px 20px;
+}
+
+/* повідомлення про відсутність товарів */
+.empty {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--muted);
+}
+
+/* сторінка окремого товару */
+.product-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+}
+
+/* кнопка повернення до каталогу */
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--brown);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ефект наведення на кнопку повернення */
+.back:hover {
+    text-decoration: underline;
+}
+
+/* розташування інформації про товар */
+.product-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+/* основне зображення товару */
+#productImg {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 20px;
+    background: var(--beige);
+}
+
+/* назва категорії товару */
+.product-cat {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--brown);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* назва товару */
+.product-info h1 {
+    margin: 8px 0 14px;
+    font-size: 30px;
+}
+
+/* ціна товару на окремій сторінці */
+.product-price {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 14px;
+}
+
+/* опис товару */
+.product-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+/* заголовки інформації про товар */
+.product-info h3 {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+/* розташування доступних розмірів */
+.sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+/* кнопки вибору розміру */
+.size {
+    min-width: 46px;
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+}
+
+/* ефект наведення на розмір */
+.size:hover {
+    border-color: var(--orange);
+}
+
+/* активний розмір */
+.size.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+}
+
+/* розташування кнопок товару */
+.product-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* відступ кнопки в блоці товару */
+.product-buttons .btn {
+    margin-top: 0;
+}
+
+/* кнопка додавання товару в обране */
+.heart-btn {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* іконка обраного на сторінці товару */
+.heart-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 2;
+    margin: auto;
+}
+
+/* активна іконка обраного */
+.heart-btn.active svg {
+    fill: var(--orange);
+}
+
+/* форма додавання товарів в адмінпанелі */
+.admin-form {
+    max-width: 650px;
+    margin: 0 auto 40px;
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+/* заголовок форми адмінпанелі */
+.admin-form h2 {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* налаштування текстового поля */
+.admin-form textarea {
+    resize: vertical;
+}
+
+/* список товарів в адмінпанелі */
+.admin-products {
+    display: grid;
+    gap: 12px;
+}
+
+/* окрема картка товару в адмінпанелі */
+.admin-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+/* зображення товару в адмінпанелі */
+.admin-item img {
+    width: 70px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* інформація про товар в адмінпанелі */
+.admin-item-info {
+    flex: 1;
+}
+
+/* назва товару в адмінпанелі */
+.admin-item-info h3 {
+    font-size: 15px;
+}
+
+/* додаткова інформація про товар */
+.admin-item-info p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* розташування кнопок керування товарами */
+.admin-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* оформлення кнопок керування товарами */
+.admin-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 20px;
+    background: var(--beige);
+    color: var(--brown);
+    cursor: pointer;
+}
+
+/* ефект наведення на кнопки адмінпанелі */
+.admin-actions button:hover {
+    background: var(--orange);
+    color: white;
+}
+
+/* затемнення фону при відкритті кошика */
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(30, 15, 5, 0.45);
+    display: none;
+}
+
+/* відображення затемнення */
+.overlay.show {
+    display: block;
+}
+
+/* бокова панель кошика */
+.cart {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    width: min(400px, 100%);
+    background: white;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+}
+
+/* відображення відкритого кошика */
+.cart.show {
+    display: flex;
+}
+
+/* верхня частина кошика */
+.cart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+/* кнопка закриття кошика */
+.cart-head button {
+    border: none;
+    background: none;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+/* список товарів у кошику */
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 22px;
+}
+
+/* повідомлення про порожній кошик */
+.cart-empty {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 40px;
+}
+
+/* розташування товару в кошику */
+.cart-item {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+/* зображення товару в кошику */
+.cart-item img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--beige);
+}
+
+/* назва товару в кошику */
+.cart-item h4 {
+    font-size: 14px;
+}
+
+/* додаткова інформація про товар у кошику */
+.cart-item small {
+    color: var(--muted);
+}
+
+/* ціна товару в кошику */
+.cart-price {
+    text-align: right;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--brown);
+}
+
+/* кнопка видалення товару з кошика */
+.rm {
+    display: block;
+    margin: 6px 0 0 auto;
+    border: none;
+    background: none;
+    font-size: 20px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+/* зміна кольору кнопки видалення */
+.rm:hover {
+    color: #d33;
+}
+
+/* керування кількістю товарів */
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+/* кнопки зміни кількості товару */
+.qty button {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+}
+
+/* ефект наведення на кнопки кількості */
+.qty button:hover {
+    background: var(--beige);
+}
+
+/* нижня частина кошика */
+.cart-foot {
+    padding: 18px 22px 22px;
+    border-top: 1px solid var(--line);
+}
+
+/* відображення загальної суми */
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+}
+
+/* відступ кнопки оформлення замовлення */
+.cart-foot .btn {
+    margin-top: 14px;
+}
+
+/* сповіщення користувача */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    z-index: 200;
+    padding: 12px 24px;
+    border-radius: 30px;
+    background: var(--brown);
+    color: white;
+    font-size: 14px;
+    transform: translateX(-50%);
+    display: none;
+    pointer-events: none;
+}
+
+/* відображення сповіщення */
+.toast.show {
+    display: block;
+}
+
+/* оформлення нижньої частини сайту */
+.footer {
+    margin-top: auto;
+    background: var(--brown);
+    color: #d9c8b3;
+    text-align: center;
+    padding: 30px 10px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* заголовок підвалу */
+.footer h3 {
+    font-size: 18px;
+    color: white;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+/* адаптація сайту для мобільних пристроїв */
+@media (max-width: 700px) {
+    .header {
+        grid-template-columns: 1fr auto;
+        height: auto;
+        padding: 8px 12px;
+        row-gap: 4px;
+    }
+
+    .logo {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 22px;
+        letter-spacing: 4px;
+    }
+
+    .icons {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .slider {
+        height: 300px;
+    }
+
+    .caption {
+        padding: 0 60px;
+    }
+
+    .caption p {
+        font-size: 14px;
+    }
+
+    .card-img,
+    .category img {
+        height: 200px;
+    }
+
+    .admin-item {
+        flex-wrap: wrap;
+    }
+
+    .admin-actions {
+        width: 100%;
+    }
+}
