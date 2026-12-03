@@ -1,0 +1,452 @@
+<!DOCTYPE html> 
+<html lang="uk"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Налаштування адаптивності -->
+    <title>Курсова робота</title> 
+    <link rel="stylesheet" href="styles.css"> <!-- Підключення CSS-файлу -->
+</head> 
+
+<body>
+
+    <!-- Шапка сайту -->
+    <header class="header"> 
+
+	      <!-- Блок навігації -->
+        <nav class="nav"> 
+            <a href="#" class="nav-link active" data-page="home">Головна</a> <!-- Перехід на головну сторінку -->
+            <a href="#" class="nav-link" data-page="catalog">Каталог</a> <!-- Перехід до каталогу -->
+            <a href="#footer" class="nav-link">Про нас</a> <!-- Перехід до інформації про магазин -->
+            <a href="#" class="nav-link hidden" id="adminLink" data-page="admin">Адмінпанель</a> <!-- Посилання на адмінпанель -->
+        </nav>
+
+        <a href="#" class="logo" data-page="home">RENARD</a> 
+
+        <!-- Іконки -->
+        <div class="icons">
+            <a href="#" class="icon-link" id="profileLink" title="Профіль"> 
+		            <!-- Створення іконки -->
+                <svg viewBox="0 0 24 24"> 
+                    <circle cx="12" cy="8" r="4"/> 
+                    <path d="M4 22c0-5 4-8 8-8s8 3 8 8z"/>
+                </svg>
+            </a>
+
+            <a href="#" class="icon-link" id="favLink" title="Обране">
+		            <!-- Створення іконки -->
+                <svg viewBox="0 0 24 24"> 
+                    <path d="M12 21C4 14 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 6-10 13z"/> 
+                </svg> 
+                <span class="badge hidden" id="favCount">0</span> <!-- Кількість товарів -->
+            </a>
+
+            <a href="#" class="icon-link" id="cartLink" title="Кошик"> 
+		            <!-- Створення іконки -->
+                <svg viewBox="0 0 24 24">
+                    <path d="M1 2h4l3 13h12l3-9H6"/> 
+                    <circle cx="9" cy="20" r="1.5"/> 
+                    <circle cx="18" cy="20" r="1.5"/> 
+                </svg>
+                <span class="badge hidden" id="cartCount">0</span> <!-- Кількість товарів  -->
+            </a>
+        </div> 
+    </header> 
+
+    <!-- Головна панель -->
+    <section class="page active" id="page-home"> 
+
+        <!-- Слайдер -->
+        <div class="slider"> 
+            <button class="arrow" id="prev" aria-label="Назад">&#10094;</button> <!-- Перемикання на попередній слайд -->
+
+            <div class="slide active"> 
+                <img src="https://i.pinimg.com/736x/a7/e5/b6/a7e5b6187de8c0c660795d0d9b0ff81f.jpg" alt="Нова колекція"> 
+                <div class="caption">
+                    <h2>Нова колекція</h2> 
+                    <p>Легкі тканини та яскраві кольори</p> 
+                    <a href="#" class="btn" data-category="all"> 
+                        Дивитися каталог
+                    </a>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="https://i.pinimg.com/736x/5d/34/f2/5d34f26ac47d86ca5d0628fca90f96ef.jpg" alt="Знижки">
+                <div class="caption"> 
+                    <h2>Знижки до 30%</h2> 
+                    <p>На верхній одяг та взуття</p> 
+                    <a href="#" class="btn" data-category="all"> 
+                        Дивитися каталог
+                    </a>
+                </div>
+            </div>
+
+            <div class="slide"> 
+                <img src="https://i.pinimg.com/1200x/e8/4d/77/e84d771535d82d023fb5e095a5eee919.jpg" alt="Светри"> 
+                <div class="caption"> 
+                    <h2>Затишні светри</h2> 
+                    <p>М'які моделі для прохолодної погоди</p> 
+                    <a href="#" class="btn" data-category="all"> 
+                        Дивитися каталог
+                    </a>
+                </div>
+            </div>
+
+            <div class="slide"> 
+                <img src="https://i.pinimg.com/1200x/6f/cb/f6/6fcbf69655a712000a1421c5f4f1779d.jpg" alt="Аксесуари"> 
+                <div class="caption"> 
+                    <h2>Стильні аксесуари</h2> 
+                    <p>Завершіть свій образ</p> 
+                    <a href="#" class="btn" data-category="all"> 
+                        Дивитися каталог
+                    </a>
+                </div>
+            </div>
+
+            <div class="slide"> 
+                <img src="https://i.pinimg.com/1200x/94/db/d3/94dbd3ad48fbce85bd280eeb060de367.jpg" alt="Взуття"> 
+                <div class="caption"> 
+                    <h2>Взуття на кожен день</h2> 
+                    <p>Зручність і якість</p> 
+                    <a href="#" class="btn" data-category="all"> 
+                        Дивитися каталог
+                    </a>
+                </div>
+            </div>
+
+            <button class="arrow" id="next" aria-label="Вперед">&#10095;</button> <!-- Перемикання на наступний слайд -->
+        </div>
+
+        <!-- Швидкі категорії -->
+        <div class="chips"> 
+            <a href="#" class="chip" data-category="all">Усе</a> 
+            <a href="#" class="chip" data-category="Нова колекція">Нова колекція</a> 
+            <a href="#" class="chip" data-category="Куртки">Куртки</a> 
+            <a href="#" class="chip" data-category="Сукні">Сукні</a> 
+            <a href="#" class="chip" data-category="Взуття">Взуття</a> 
+            <a href="#" class="chip" data-category="Аксесуари">Аксесуари</a> 
+        </div>
+
+        <!-- Інформація про каталог -->
+        <div class="info"> 
+            <h2 class="section-title">Ласкаво просимо до RENARD</h2> 
+
+            <p>
+                RENARD - це електронний каталог якісного одягу для всієї родини.
+                Жіночий, чоловічий та дитячий одяг на кожен сезон.
+                Зареєструйтесь, щоб зберігати обране та оформлювати замовлення.
+            </p>
+
+            <a href="#" class="btn" data-page="login"> <!-- Перехід до форми авторизації -->
+                Увійти / Зареєструватися
+            </a>
+        </div>
+
+	      <!-- Декоративна частина -->
+        <div class="wrapper"> 
+            <h2 class="section-title">Чому обирають нас</h2> 
+
+            <div class="advantages"> 
+                <div class="adv"> 
+                    <h3>Швидка доставка</h3> 
+                    <p>Відправляємо замовлення по Україні за 1–3 дні</p> 
+                </div>
+
+                <div class="adv"> 
+                    <h3>Повернення 14 днів</h3> 
+                    <p>Не підійшов розмір? Поверніть товар без проблем</p> 
+                </div>
+
+                <div class="adv"> 
+                    <h3>Якісні тканини</h3> 
+                    <p>Ретельно відбираємо матеріали для кожної моделі</p> 
+                </div>
+
+                <div class="adv"> 
+                    <h3>Підтримка 24/7</h3>
+                    <p>Завжди допоможемо з вибором розміру</p> 
+                </div>
+            </div>
+        </div>
+
+        <!-- Категорії одягу -->
+        <div class="wrapper"> 
+            <h2 class="section-title">Категорії одягу</h2> 
+
+            <div class="categories"> <!-- Сітка категорій товарів -->
+                <div class="category" data-category="Нова колекція"> 
+                    <img src="https://i.pinimg.com/736x/60/1f/08/601f0859e016d8986e5fafb4a8e6f13a.jpg" alt="Нова колекція"> 
+                    <span>Нова колекція</span> 
+                </div>
+
+                <div class="category" data-category="Куртки"> 
+                    <img src="https://i.pinimg.com/736x/ef/31/23/ef3123c75fe14a726979ca1b42c8fd93.jpg" alt="Куртки"> 
+                    <span>Куртки</span> 
+                </div>
+
+                <div class="category" data-category="Худі"> 
+                    <img src="https://i.pinimg.com/736x/9b/6d/ac/9b6dac194255c76a23c634f6f679248b.jpg" alt="Худі"> 
+                    <span>Худі</span> 
+                </div>
+
+                <div class="category" data-category="Светри"> 
+                    <img src="https://i.pinimg.com/1200x/cd/a0/91/cda0918baa44084734bf6e9f2cc0aa22.jpg" alt="Светри">
+                    <span>Светри</span> 
+                </div>
+
+                <div class="category" data-category="Лонгсліви"> 
+                    <img src="https://i.pinimg.com/1200x/75/87/3d/75873d04ba463dcc8524b01afc3ede1b.jpg" alt="Лонгсліви">
+                    <span>Лонгсліви</span> 
+                </div>
+
+                <div class="category" data-category="Футболки"> 
+                    <img src="https://i.pinimg.com/1200x/06/c8/c1/06c8c1b9edf8e920a425503a5a53dcd4.jpg" alt="Футболки"> 
+                    <span>Футболки</span> 
+                </div>
+
+                <div class="category" data-category="Сукні">
+                    <img src="https://i.pinimg.com/736x/9e/22/82/9e2282c94694ee3f49392c8bdefe513b.jpg" alt="Сукні"> 
+                    <span>Сукні</span> 
+                </div>
+
+                <div class="category" data-category="Спідниці">
+                    <img src="https://i.pinimg.com/1200x/7c/2c/fc/7c2cfcd25b4d03c47f1748fcd5a96ca6.jpg" alt="Спідниці"> 
+                    <span>Спідниці</span> 
+                </div>
+
+                <div class="category" data-category="Брюки"> 
+                    <img src="https://i.pinimg.com/1200x/9c/51/1f/9c511f4358d7ce9ad3b515f2c8f0ac0a.jpg" alt="Брюки"> 
+                    <span>Брюки</span> 
+                </div>
+
+                <div class="category" data-category="Джинси"> 
+                    <img src="https://i.pinimg.com/1200x/93/65/b9/9365b9ccd8136cba3cc0a53a2a831ec9.jpg" alt="Джинси"> 
+                    <span>Джинси</span> 
+                </div>
+
+                <div class="category" data-category="Взуття"> 
+                    <img src="https://i.pinimg.com/736x/8b/e5/78/8be578bf74cc71d983bb3aa34ed4dbad.jpg" alt="Взуття"> 
+                    <span>Взуття</span> 
+                </div>
+
+                <div class="category" data-category="Аксесуари"> 
+                    <img src="https://i.pinimg.com/736x/41/1a/f2/411af222f4df0ec63b3bae5464c74d6c.jpg" alt="Аксесуари"> 
+                    <span>Аксесуари</span> 
+                </div>
+            </div>
+        </div>
+    </section> 
+
+    <!-- Вхід і реєстрація -->
+    <section class="page" id="page-login"> 
+        <div class="auth"> 
+            <div class="tabs"> 
+                <button class="tab active" id="tabLogin">Вхід</button> 
+                <button class="tab" id="tabRegister">Реєстрація</button> 
+            </div>
+
+            <form class="form" id="loginForm" novalidate> 
+                <label for="loginEmail">Email</label> 
+                <input type="email" id="loginEmail" placeholder="example@mail.com"> 
+
+                <label for="loginPass">Пароль</label> 
+                <input type="password" id="loginPass" placeholder="Ваш пароль"> 
+
+                <p class="error" id="loginError"></p> 
+                <button type="submit" class="btn btn-full">Увійти</button> 
+            </form>
+
+            <form class="form hidden" id="registerForm" novalidate> 
+                <label for="regName">Ім'я</label> 
+                <input type="text" id="regName" placeholder="Ваше ім'я"> 
+
+                <label for="regEmail">Email</label> 
+                <input type="email" id="regEmail" placeholder="example@mail.com"> 
+
+                <label for="regPass">Пароль (мінімум 6 символів)</label> 
+                <input type="password" id="regPass" placeholder="Придумайте пароль"> 
+
+                <label for="regPass2">Повторіть пароль</label> 
+                <input type="password" id="regPass2" placeholder="Повторіть пароль"> 
+
+                <p class="error" id="registerError"></p> 
+                <button type="submit" class="btn btn-full"> 
+                    Зареєструватися
+                </button>
+            </form>
+        </div>
+    </section> 
+
+    <!-- Каталог -->
+    <section class="page" id="page-catalog"> 
+        <div class="catalog"> 
+            <h1>Каталог одягу</h1> 
+
+	          <!-- Панель пошуку та фільтрації -->
+            <div class="toolbar"> 
+                <input type="text" id="searchInput" placeholder="Пошук за назвою..."> 
+
+                <select id="categoryFilter"> 
+                    <option value="all">Усі категорії</option> 
+                    <option>Нова колекція</option> 
+                    <option>Куртки</option> 
+                    <option>Худі</option> 
+                    <option>Светри</option> 
+                    <option>Лонгсліви</option> 
+                    <option>Футболки</option> 
+                    <option>Сукні</option> 
+                    <option>Спідниці</option> 
+                    <option>Брюки</option> 
+                    <option>Джинси</option> 
+                    <option>Взуття</option> 
+                    <option>Аксесуари</option> 
+                </select>
+
+		            <!-- Список варіантів сортування -->
+                <select id="sortSelect"> 
+                    <option value="default">Без сортування</option> 
+                    <option value="asc">Спочатку дешевші</option> 
+                    <option value="desc">Спочатку дорожчі</option> 
+                    <option value="name">За назвою</option> 
+                </select>
+
+                <button class="chip chip-btn" id="favOnlyBtn" type="button"> 
+                    &#9825; Обране
+                </button>
+            </div>
+
+            <div class="products" id="productList"></div> 
+            <p class="empty hidden" id="emptyMsg">Нічого не знайдено</p> <!-- Повідомлення про відсутність результатів -->
+        </div>
+    </section> 
+
+    <!-- Картка товару -->
+    <section class="page" id="page-product"> 
+        <div class="product-page"> 
+            <a href="#" class="back" id="backToCatalog"> 
+                &larr; Повернутися до каталогу
+            </a>
+
+	          <!-- Розміщення зображення та інформації -->
+            <div class="product-layout"> 
+                <img id="productImg" src="" alt=""> 
+
+                <div class="product-info"> 
+                    <span class="product-cat" id="productCat"></span> 
+                    <h1 id="productName"></h1> 
+                    <p class="product-price" id="productPrice"></p>
+                    <p class="product-desc" id="productDesc"></p> 
+
+                    <h3>Розмір</h3> 
+                    <div class="sizes" id="sizes"></div> 
+
+                    <div class="product-buttons"> 
+                        <button class="btn" id="addToCart"> 
+                            Додати до кошика
+                        </button>
+
+                        <button class="heart-btn" id="favBtn" title="Обране"> 
+                  			    <!-- Створення іконки -->
+                            <svg viewBox="0 0 24 24"> 
+                                <path d="M12 21C4 14 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 6-10 13z"/> 
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> 
+
+    <!-- Адміністративна панель -->
+    <section class="page" id="page-admin"> 
+        <div class="catalog"> 
+            <h1>Адміністрування товарів</h1>
+
+            <form class="admin-form form" id="productForm"> 
+                <h2 id="adminFormTitle">Додати товар</h2> 
+
+                <input type="hidden" id="editProductId"> 
+
+                <label for="adminName">Назва товару</label>
+                <input type="text" id="adminName" required> 
+
+                <label for="adminCategory">Категорія</label>
+                <select id="adminCategory" required> 
+                    <option>Нова колекція</option> 
+                    <option>Куртки</option> 
+                    <option>Худі</option> 
+                    <option>Светри</option> 
+                    <option>Лонгсліви</option> 
+                    <option>Футболки</option> 
+                    <option>Сукні</option> 
+                    <option>Спідниці</option> 
+                    <option>Брюки</option> 
+                    <option>Джинси</option> 
+                    <option>Взуття</option> 
+                    <option>Аксесуари</option> 
+                </select>
+
+                <label for="adminPrice">Ціна (грн)</label> 
+                <input type="number" id="adminPrice" min="1" required> 
+
+                <label for="adminImage">Шлях до зображення</label> 
+                <input type="text" id="adminImage" placeholder="img/product1.jpg" required> 
+
+                <label for="adminDescription">Опис товару</label> 
+                <textarea id="adminDescription" rows="3"></textarea> 
+
+                <label for="adminSizes">Розміри через кому</label> 
+                <input type="text" id="adminSizes" placeholder="S, M, L, XL"> 
+
+                <button type="submit" class="btn" id="saveProductBtn"> 
+                    Зберегти товар
+                </button>
+
+                <button type="button" class="btn btn-secondary hidden" id="cancelEdit"> 
+                    Скасувати
+                </button>
+
+                <p class="error" id="adminError"></p> <!-- Відображення повідомлень про помилки -->
+            </form>
+
+            <h2 class="section-title">Список товарів</h2> 
+            <div class="admin-products" id="adminProducts"></div> 
+        </div>
+    </section> 
+
+    <!-- Футер -->
+    <footer class="footer" id="footer"> 
+        <h3>RENARD - каталог одягу</h3> 
+        <p>Юлія Пушкар | Варіант 13</p> 
+        <p>Телефон: +380 (ХХ) ХХХ ХХХХ</p> 
+        <p>Адреса: м. Місто, вул. Назва 00</p> 
+    </footer> 
+
+    <!-- Кошик -->
+    <div class="overlay" id="overlay"></div> <!-- Затемнення фону під час відкриття кошика -->
+
+    <aside class="cart" id="cart"> 
+        <div class="cart-head">
+            <h3>Кошик</h3> 
+            <button id="cartClose" aria-label="Закрити">&times;</button> 
+        </div>
+
+        <div class="cart-items" id="cartItems"></div> 
+
+        <div class="cart-foot"> 
+            <div class="cart-total"> 
+                <span>Разом</span> 
+                <b id="cartTotal">0 грн</b> 
+            </div>
+
+            <button class="btn btn-full" id="checkout"> 
+                Оформити замовлення
+            </button>
+        </div>
+    </aside> 
+
+    <div class="toast" id="toast"></div> 
+
+    <script src="script.js"></script> <!-- Підключення JavaScript-файлу -->
+</body> 
+</html> 
