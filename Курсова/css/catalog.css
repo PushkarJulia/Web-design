@@ -1,0 +1,143 @@
+/* Основний блок каталогу */
+.catalog {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+}
+
+/* Заголовок каталогу */
+.catalog h1 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* Панель пошуку та сортування */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+/* Поля пошуку та сортування */
+.toolbar input,
+.toolbar select {
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: white;
+    outline: none;
+}
+
+/* Налаштування поля пошуку */
+.toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Виділення активних полів панелі */
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: var(--orange);
+}
+
+/* Кнопки фільтрації каталогу */
+.chip-btn {
+    padding: 11px 20px;
+}
+
+/* Сітка карток товарів */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+/* Оформлення карток товарів */
+.card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Ефект наведення на картки товарів */
+.card:hover {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 2px var(--orange);
+}
+
+/* Блок із зображенням товару */
+.card-img {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    background: var(--beige);
+}
+
+/* Зображення товарів */
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Кнопка додавання товару в обране */
+.card-fav {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+}
+
+/* Розмір і вигляд іконки обраного */
+.card-fav svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: var(--brown);
+    stroke-width: 2;
+    margin: auto;
+}
+
+/* Активна іконка обраного */
+.card-fav.active svg {
+    fill: var(--orange);
+    stroke: var(--orange);
+}
+
+/* Інформація всередині картки товару */
+.card-body {
+    padding: 14px 16px 18px;
+}
+
+/* Додаткова інформація про товар */
+.card-body small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Назва товару */
+.card-body h4 {
+    font-size: 15px;
+    margin: 2px 0 6px;
+}
+
+/* Ціна товару */
+.card .price {
+    color: var(--brown);
+    font-weight: 700;
+}
+
+/* Повідомлення про відсутність товарів */
+.empty {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--muted);
+}
