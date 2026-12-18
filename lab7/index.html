@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна робота №7</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Лабораторна робота №7</h1>
+
+        <div class="task">
+
+            <h2>Завдання 1. Сума або віднімання чисел</h2>
+            <p>Введіть числа через кому:</p>
+
+            <div class="input-group">
+                <input type="text" id="numbers" 
+                       placeholder="1, 2, 3">
+                <button onclick="calculateSumOrMinus()">
+                    Обчислити
+                </button>
+            </div>
+            <p id="result1" class="result"></p>
+        </div>
+
+        <div class="task">
+
+            <h2>Завдання 2. Факторіал</h2>
+            <p>Введіть ціле невід'ємне число:</p>
+
+            <div class="input-group">
+                <input type="text" id="factorialNumber"
+                       placeholder="Введіть число">
+                <button onclick="calculateFactorial()">
+                    Обчислити
+                </button>
+            </div>
+            <p id="result2" class="result"></p>
+        </div>
+
+        <div class="task">
+
+            <h2>Завдання 3. Числа Фібоначчі</h2>
+            <p>Введіть номер числа від 0 до 35:</p>
+
+            <div class="input-group">
+                <input type="text" id="fibonacciNumber"
+                       placeholder="Введіть номер числа">
+                <button onclick="calculateFibonacci()">
+                    Обчислити
+                </button>
+            </div>
+            <p id="result3" class="result"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
