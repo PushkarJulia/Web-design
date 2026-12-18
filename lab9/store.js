@@ -13,7 +13,7 @@ class Product {
 }
 
 
-// Дочірні класи
+// Дочірні класи Shoe та Grocerie
 class Shoe extends Product {
     constructor(name, amount, image) {
         super(name, "shoe", amount, image);
@@ -27,7 +27,7 @@ class Grocerie extends Product {
 }
 
 
-// Фабрика об'єктів
+// Фабрика об'єктів товарів
 function productFactory(product) {
     if (product.category === "shoe") {
         return new Shoe(product.name, product.amount, product.image);
@@ -37,12 +37,13 @@ function productFactory(product) {
         return new Grocerie(product.name, product.amount, product.image);
     }
 
-    throw new Error("Невідома категорія");
+    throw new Error("Невідома категорія товару");
 }
 
 
 // Клас Basket
 class Basket {
+
     products = [];
 
     add(product) {
@@ -52,27 +53,33 @@ class Basket {
     }
 
     remove(index) {
-        return this.products.splice(index, 1)[0];
+        if (index >= 0 && index < this.products.length) {
+            return this.products.splice(index, 1)[0];
+        }
     }
 }
 
 
 // Клас Store
 class Store {
+
     products = [];
 
     constructor() {
         this.basket = new Basket();
     }
 
+    // Заповнення магазину товарами з JSON
+
     fillStoreWithProducts(data) {
         this.products = data.map(productFactory)
             .filter(product => product.amount > 0);
-
-        this.basket = new Basket();
     }
 
+    // Додавання однієї одиниці товару до кошика
+
     addProductToBasket(index) {
+
         let product = this.products[index];
 
         if (!product || product.amount <= 0) return;
@@ -89,7 +96,9 @@ class Store {
         }
     }
 
+    // Повернення товару з кошика до магазину
     removeProductFromBasket(index) {
+
         let product = this.basket.remove(index);
 
         if (!product) return;
@@ -105,7 +114,9 @@ class Store {
         } else {
             this.products.push(productFactory(product));
         }
+
     }
+
 }
 
 
@@ -119,65 +130,68 @@ const byId = id => document.getElementById(id);
 const filters = document.querySelectorAll(".filter-button");
 
 
-// Завантаження JSON-файлу
-byId("products-file").addEventListener("change", async function () {
-    if (!this.files[0]) return;
+// Автоматичне завантаження JSON
+async function loadProducts() {
 
     try {
-        let data = JSON.parse(await this.files[0].text());
 
-        if (!Array.isArray(data) || data.some(p =>
-            !p ||
-            typeof p.name !== "string" ||
-            !p.name.trim() ||
-            typeof p.image !== "string" ||
-            !p.image.trim() ||
-            !["shoe", "grocerie"].includes(p.category) ||
-            !Number.isInteger(p.amount) ||
-            p.amount < 0
+        const response = await fetch("products.json");
+
+        if (!response.ok) {
+            throw new Error("Помилка завантаження");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data) || data.some(product =>
+            !product ||
+            typeof product.name !== "string" ||
+            typeof product.image !== "string" ||
+            !["shoe", "grocerie"].includes(product.category) ||
+            !Number.isInteger(product.amount) ||
+            product.amount < 0
         )) {
-            throw new Error("Некоректні дані");
+            throw new Error("Некоректні дані JSON");
         }
 
         store.fillStoreWithProducts(data);
 
-        currentCategory = "all";
-        updateFilters();
         render();
 
-        byId("loadStatus").textContent = "Завантажено";
-
     } catch (error) {
-        byId("loadStatus").textContent = "Помилка завантаження";
+
+        byId("products").textContent =
+            "Помилка завантаження товарів.";
         console.error(error);
+
     }
 
-    this.value = "";
-});
+}
 
 
 // Фільтрація товарів
-function updateFilters() {
-    filters.forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.category === currentCategory
-        );
-    });
-}
-
 filters.forEach(button => {
+
     button.onclick = function () {
+
         currentCategory = this.dataset.category;
-        updateFilters();
+
+        filters.forEach(item => {
+            item.classList.toggle("active", item === this);
+        });
+
         renderProducts();
+
     };
+
 });
 
 
-// Виведення каталогу
+// Виведення каталогу товарів
 function renderProducts() {
+
     let container = byId("products");
+
     container.innerHTML = "";
 
     let total = 0;
@@ -190,14 +204,17 @@ function renderProducts() {
         total += product.amount;
 
         let card = document.createElement("div");
+
         card.className = "product-card";
 
         card.innerHTML = `
             <img>
+
             <div class="product-info">
                 <span class="product-category"></span>
                 <h3></h3>
                 <p class="product-amount"></p>
+
                 <button class="add-button">
                     Додати до кошика
                 </button>
@@ -218,11 +235,11 @@ function renderProducts() {
             store.addProductToBasket(index);
             render();
         };
-
         container.appendChild(card);
     });
 
-    byId("productCount").textContent = `У наявності: ${total} шт.`;
+    byId("productCount").textContent =
+        `У наявності: ${total} шт.`;
 
     if (total === 0) {
         container.innerHTML =
@@ -231,22 +248,27 @@ function renderProducts() {
 }
 
 
-// Виведення кошика
+// Виведення товарів із кошика
 function renderBasket() {
+
     let container = byId("basketProducts");
+
     container.innerHTML = "";
 
     store.basket.products.forEach((product, index) => {
 
         let item = document.createElement("div");
+
         item.className = "basket-item";
 
         item.innerHTML = `
             <img>
+
             <div class="basket-item-info">
                 <h4></h4>
                 <p class="basket-time"></p>
             </div>
+
             <button class="remove-button" aria-label="Видалити товар">
                 &times;
             </button>
@@ -265,17 +287,18 @@ function renderBasket() {
         };
 
         container.appendChild(item);
+
     });
 
     let count = store.basket.products.length;
 
-    byId("basketCount").textContent = count;
     byId("totalCount").textContent = count;
 
     if (count === 0) {
         container.innerHTML =
             '<p class="empty-message">Ваш кошик поки порожній.</p>';
     }
+
 }
 
 
@@ -285,4 +308,7 @@ function render() {
     renderBasket();
 }
 
-render();
+
+// Початкове відображення та завантаження товарів
+renderBasket();
+loadProducts();
