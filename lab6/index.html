@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Розрахунок швидкості руху</h1>
+
+        <p class="description">
+            Визначте необхідну середню швидкість руху залежно від відстані та бажаного часу подорожі.
+        </p>
+
+        <button onclick="calculateSpeed()">
+            Розрахувати швидкість
+        </button>
+
+        <div id="result" class="result" hidden>
+            <h2>Результат розрахунку</h2>
+
+            <p>Відстань: <strong id="distance"></strong> км</p>
+            <p>Час подорожі: <strong id="time"></strong> год</p>
+            
+            <p class="result-description">
+                Необхідна середня швидкість руху:
+            </p>
+            
+            <div class="speed">
+                <span id="speed"></span> км/год
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
