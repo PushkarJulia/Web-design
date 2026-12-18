@@ -21,8 +21,7 @@ body {
     padding: 22px 40px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    justify-content: center;
 }
 
 .logo {
@@ -33,42 +32,6 @@ body {
     letter-spacing: 6px;
 }
 
-.json-loader {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-#products-file {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-}
-
-.file-button {
-    padding: 10px 18px;
-    border: 1px solid #8498b9;
-    border-radius: 5px;
-    background-color: #29466f;
-    color: white;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.file-button:hover {
-    background-color: #385781;
-}
-
-#products-file:focus-visible + .file-button {
-    outline: 2px solid white;
-    outline-offset: 4px;
-}
-
-#loadStatus {
-    font-size: 12px;
-    color: #cbd7ea;
-}
 .container {
     max-width: 1600px;
     margin: auto;
@@ -212,21 +175,16 @@ body {
     background-color: #101f3d;
     color: white;
     padding: 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 }
 
 .basket-header h2 {
     font-size: 23px;
 }
 
-#basketCount {
-    display: none;
-}
-
 #basketProducts {
     padding: 10px 20px;
+    max-height: 60vh;
+    overflow-y: auto;
 }
 
 .basket-item {
@@ -264,6 +222,7 @@ body {
 .remove-button {
     width: 27px;
     height: 27px;
+    flex-shrink: 0;
     border: none;
     border-radius: 4px;
     background-color: #e4eaf4;
@@ -337,15 +296,6 @@ body {
 }
 
 @media (max-width: 550px) {
-
-    .header-container {
-        flex-direction: column;
-    }
-
-    .json-loader {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
 
     .products {
         grid-template-columns: 1fr;
