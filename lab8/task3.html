@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 3</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">RENARD</div>
+
+        <nav>
+            <a href=#slider">Головна</a>
+            <a href="#slider">Колекції</a>
+            <a href="#slider" onclick="currentSlide(5)">Пропозиції</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Слайдер -->
+    <div class="slider" id="slider">
+        <div class="item">
+
+            <img src="https://i.pinimg.com/736x/a7/e5/b6/a7e5b6187de8c0c660795d0d9b0ff81f.jpg" alt="Нова колекція">
+
+            <div class="slideText">
+                <h2>Нова колекція</h2>
+                <p>Створюй власний стиль</p>
+            </div>
+
+        </div>
+
+        <div class="item">
+
+            <img src="https://i.pinimg.com/1200x/e8/4d/77/e84d771535d82d023fb5e095a5eee919.jpg" alt="Жіночий одяг">
+
+            <div class="slideText">
+                <h2>Жіночий одяг</h2>
+                <p>Елегантність у кожній деталі</p>
+            </div>
+
+        </div>
+
+        <div class="item">
+
+            <img src="https://i.pinimg.com/1200x/94/db/d3/94dbd3ad48fbce85bd280eeb060de367.jpg" alt="Взуття">
+
+            <div class="slideText">
+                <h2>Взуття</h2>
+                <p>Комфорт та сучасний дизайн</p>
+            </div>
+
+        </div>
+
+        <div class="item">
+
+            <img src="https://i.pinimg.com/1200x/6f/cb/f6/6fcbf69655a712000a1421c5f4f1779d.jpg" alt="Аксесуари">
+
+            <div class="slideText">
+                <h2>Додай деталі</h2>
+                <p>Стиль за будь-якої погоди</p>
+            </div>
+
+        </div>
+
+        <div class="item">
+
+            <img src="https://i.pinimg.com/736x/5d/34/f2/5d34f26ac47d86ca5d0628fca90f96ef.jpg" alt="Сезонні пропозиції">
+
+            <div class="slideText">
+                <h2>Знижки</h2>
+                <p>Знижки до -30%</p>
+            </div>
+
+        </div>
+
+
+        <!-- Стрілки перемикання -->
+        <button class="prev" onclick="minusSlide()" aria-label="Попередній слайд">
+            &#11013;
+        </button>
+
+        <button class="next" onclick="plusSlide()" aria-label="Наступний слайд">
+            &#10145;
+        </button>
+
+
+        <!-- Круглі індикатори -->
+        <div class="slider-dots">
+
+            <button class="slider-dots_item" onclick="currentSlide(1)" aria-label="Слайд 1"></button>
+
+            <button class="slider-dots_item" onclick="currentSlide(2)" aria-label="Слайд 2"></button>
+
+            <button class="slider-dots_item" onclick="currentSlide(3)" aria-label="Слайд 3"></button>
+
+            <button class="slider-dots_item" onclick="currentSlide(4)" aria-label="Слайд 4"></button>
+
+            <button class="slider-dots_item" onclick="currentSlide(5)" aria-label="Слайд 5"></button>
+
+        </div>
+
+    </div>
+
+    <script src="script3.js"></script>
+
+</body>
+</html>

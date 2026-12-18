@@ -1,0 +1,230 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #e8e0fa;
+}
+
+
+/* Шапка сайту */
+header {
+    width: 100%;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 60px;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #7662ca;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    color: #50466e;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #8b7fe8;
+}
+
+
+/* Слайдер */
+.slider {
+    width: 100%;
+    height: 500px;
+    position: relative;
+    margin: auto;
+    overflow: hidden;
+    background: #8b7fe8;
+}
+
+.slider .item {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slider .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Затемнення фотографій */
+.slider .item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(35, 25, 60, 0.35);
+}
+
+
+/* Текст по центру слайда */
+.slideText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75%;
+    color: white;
+    text-align: center;
+    z-index: 1;
+}
+
+.slideText h2 {
+    font-size: 42px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 0 0 15px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.slideText p {
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+
+/* Круглі кнопки вперед та назад */
+.prev,
+.next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #7662ca;
+    border: none;
+    border-radius: 50%;
+    font-size: 34px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 2;
+}
+
+.prev {
+    left: 25px;
+}
+
+.next {
+    right: 25px;
+}
+
+.prev:hover,
+.next:hover {
+    background: #d8d4ff;
+    color: #50409e;
+}
+
+
+/* Круглі індикатори внизу слайдера */
+.slider-dots {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.slider-dots_item {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+}
+
+/* Активний індикатор у вигляді кільця */
+.slider-dots_item.active {
+    background: transparent;
+}
+
+.slider-dots_item:hover {
+    opacity: 0.7;
+}
+
+/* Адаптивне оформлення */
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .slider {
+        height: 300px;
+    }
+
+    .slideText h2 {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+
+    .slideText p {
+        font-size: 14px;
+    }
+
+    .prev,
+    .next {
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
+    }
+
+    .prev {
+        left: 10px;
+    }
+
+    .next {
+        right: 10px;
+    }
+
+    .slider-dots_item {
+        width: 12px;
+        height: 12px;
+    }
+}
