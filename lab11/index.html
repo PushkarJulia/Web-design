@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книжковий каталог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">FOLIO</a>
+            <span>Книжковий каталог</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <h1>Книжкова колекція</h1>
+
+        <div class="statistics">
+            <div class="stat-card">
+                <p>Усього книжок</p>
+                <strong id="totalBooks">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>Жанрів</p>
+                <strong id="totalGenres">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>У наявності</p>
+                <strong id="availableBooks">0</strong>
+            </div>
+        </div>
+
+        <div class="filters">
+
+            <input type="search" id="search"
+                   placeholder="Назва або автор...">
+
+            <select id="genre">
+                <option value="">Усі жанри</option>
+            </select>
+
+            <select id="availability">
+                <option value="">Усі книжки</option>
+                <option value="true">У наявності</option>
+                <option value="false">Відсутні</option>
+            </select>
+
+            <button id="reset">Скинути</button>
+        </div>
+
+        <p id="status" role="status"></p>
+        <p id="resultCount">Знайдено книжок: 0</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Код</th>
+                        <th>Назва книжки</th>
+                        <th>Автор</th>
+                        <th>Жанр</th>
+                        <th>Наявність</th>
+                    </tr>
+                </thead>
+                <tbody id="booksTable"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
