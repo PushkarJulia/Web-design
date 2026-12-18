@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №8</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Лабораторна робота №8</h1>
+
+        <section>
+            <h2>Завдання 1. Функціональні вкладки</h2>
+
+            <table class="tabs">
+                <tr>
+                    <td>
+                        <button class="tab" onclick="showTab(0)">
+                            Київ
+                        </button>
+                    </td>
+
+                    <td>
+                        <button class="tab" onclick="showTab(1)">
+                            Харків
+                        </button>
+                    </td>
+
+                    <td>
+                        <button class="tab" onclick="showTab(2)">
+                            Суми
+                        </button>
+                    </td>
+
+                    <td>
+                        <button class="tab" onclick="showTab(3)">
+                            Чернігів
+                        </button>
+                    </td>
+
+                    <td>
+                        <button class="tab" onclick="showTab(4)">
+                            Одеса
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="5" id="tabContent"></td>
+                </tr>
+            </table>
+
+        </section>
+
+        <section>
+            <h2>Завдання 2. Слайдер зображень</h2>
+
+            <div class="slider">
+                <div class="item"> 
+                    <img src="img/київ.jpg" alt="Київ">
+                    <div class="slideText">Київ</div>
+                </div>
+
+                <div class="item">
+                    <img src="img/харків.jpg" alt="Харків">
+                    <div class="slideText">Харків</div>
+                </div>
+
+                <div class="item">
+                    <img src="img/суми.jpg" alt="Суми">
+                    <div class="slideText">Суми</div>
+                </div>
+
+                <a class="prev" onclick="minusSlide()">&#10094;</a>
+                <a class="next" onclick="plusSlide()">&#10095;</a>
+
+            </div>
+
+            <div class="slider-dots">
+
+                <span class="slider-dots_item" onclick="currentSlide(1)"></span>
+
+                <span class="slider-dots_item" onclick="currentSlide(2)"></span>
+
+                <span class="slider-dots_item" onclick="currentSlide(3)"></span>
+
+            </div>
+
+        </section>
+
+        <section>
+            <h2>Завдання 4. Валідація полів форми</h2>
+
+            <div class="house-wrapper">
+                <form id="houseForm" class="house-form" novalidate>
+                    <h3>Форма підбору будинку</h3>
+
+                    <div class="house-field">
+                        <label for="surname">Прізвище:</label>
+                        <input type="text" id="surname" required>
+                        <span class="house-error"></span>
+                    </div>
+
+                    <div class="house-field">
+                        <label for="houseName">Ім'я:</label>
+                        <input type="text" id="houseName" required>
+                        <span class="house-error"></span>
+
+                    </div>
+
+                    <div class="house-field">
+                        <label for="houseEmail">Email:</label>
+                        <input type="email"
+                               id="houseEmail"
+                               placeholder="yourmail@gmail.com"
+                               required>
+                        <span class="house-error"></span>
+                    </div>
+
+                    <div class="house-field">
+                        <label for="housePhone">
+                            Номер телефону:
+                        </label>
+                        <input type="tel"
+                               id="housePhone"
+                               placeholder="+380501234567"
+                               required>
+                        <span class="house-error"></span>
+                    </div>
+
+                    <div class="house-field">
+                        <label for="address">Адреса:</label>
+                        <input type="text" id="address" required>
+                        <span class="house-error"></span>
+                    </div>
+
+                    <hr>
+
+                    <div class="house-field">
+                        <label>Оберіть тип житла:</label>
+
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio"
+                                       name="housing"
+                                       value="flat">
+                                Квартира
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="housing"
+                                       value="townhouse">
+                                Таунхаус
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="housing"
+                                       value="house">
+                                Будинок
+                            </label>
+
+                        </div>
+                        <span class="house-error" id="housingError"></span>
+                    </div>
+
+                    <div class="house-field">
+                        <label for="rooms">
+                            Оберіть кількість кімнат:
+                        </label>
+
+                        <select id="rooms">
+                            <option value="1">Однокімнатні</option>
+                            <option value="2">Двокімнатні</option>
+                            <option value="3">Трикімнатні</option>
+                            <option value="4">Чотирикімнатні</option>
+                            <option value="5">П'ять і більше</option>
+                        </select>
+                    </div>
+
+                    <hr>
+
+                    <div class="house-field">
+                        <label for="price">
+                            Оберіть бажану ціну:
+                        </label>
+                        <div class="price-group">
+                            <input type="range"
+                                   id="price"
+                                   min="1000"
+                                   max="6000"
+                                   step="100"
+                                   value="3500">
+                            <span id="priceValue">3500$</span>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="house-field">
+                        <label class="pets-label">
+                            Є домашні тварини
+                            <input type="checkbox" id="pets">
+                        </label>
+                    </div>
+
+                    <div class="house-field">
+                        <label for="wishes">
+                            Додаткові побажання:
+                        </label>
+                        <textarea id="wishes" rows="2"></textarea>
+                    </div>
+
+                    <div class="house-buttons">
+                        <button type="submit">Відправити</button>
+                        <button type="reset">Скасувати</button>
+                    </div>
+
+                    <p id="houseResult"></p>
+
+                </form>
+            </div>
+        </section>
+
+        <section>
+            <h2>Завдання 5. Валідація реєстрації та авторизації</h2>
+
+            <div class="auth-grid">
+                <form class="form-card" id="register" novalidate>
+
+                    <h3>Реєстрація</h3>
+                    <div class="field">
+                        <label for="registerName">Ім'я</label>
+                        <input type="text"
+                               id="registerName"
+                               placeholder="Ваше ім'я"
+                               required>
+                        <span class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="registerEmail">
+                            Електронна пошта
+                        </label>
+
+                        <input type="email"
+                               id="registerEmail"
+                               placeholder="example@gmail.com"
+                               required>
+                        <span class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="registerPassword">
+                            Пароль
+                        </label>
+
+                        <input type="password"
+                               id="registerPassword"
+                               placeholder="Мінімум 8 символів"
+                               required>
+                        <span class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirmPassword">
+                            Повторіть пароль
+                        </label>
+
+                        <input type="password"
+                               id="confirmPassword"
+                               placeholder="Повторіть пароль"
+                               required>
+                        <span class="error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="checkbox-label">
+                            <input type="checkbox" required>
+                            Погоджуюся з умовами реєстрації
+                        </label>
+                        <span class="error"></span>
+                    </div>
+
+                    <button class="submit-button" type="submit">
+                        Зареєструватися
+                    </button>
+
+                    <p class="success"></p>
+
+                </form>
+
+                <form class="form-card" id="login" novalidate>
+                    <h3>Авторизація</h3>
+
+                    <div class="field">
+                        <label for="loginEmail">
+                            Електронна пошта
+                        </label>
+
+                        <input type="email"
+                               id="loginEmail"
+                               placeholder="example@gmail.com"
+                               required>
+                        <span class="error"></span>
+
+                    </div>
+
+                    <div class="field">
+                        <label for="loginPassword">
+                            Пароль
+                        </label>
+
+                        <input type="password"
+                               id="loginPassword"
+                               placeholder="Введіть пароль"
+                               required>
+                        <span class="error"></span>
+
+                    </div>
+
+                    <button class="submit-button" type="submit">
+                        Увійти
+                    </button>
+
+                    <p class="success"></p>
+
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
