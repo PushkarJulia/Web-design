@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №9</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <a href="index.html" class="logo">NAVORA</a>
+
+            <div class="json-loader">
+                <input type="file" id="products-file" accept=".json">
+                <label for="products-file" class="file-button">
+                    Завантажити товари
+                </label>
+                <span id="loadStatus"></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="store-layout">
+
+            <section class="store">
+                <div class="section-heading">
+                    <h1>Каталог товарів</h1>
+                    <span id="productCount">У наявності: 0 шт.</span>
+                </div>
+
+                <div class="filters">
+                    <button class="filter-button active"
+                            data-category="all">
+                        Усі товари
+                    </button>
+
+                    <button class="filter-button"
+                            data-category="shoe">
+                        Взуття
+                    </button>
+
+                    <button class="filter-button"
+                            data-category="grocerie">
+                        Продукти
+                    </button>
+                </div>
+                <div id="products" class="products"></div>
+            </section>
+
+            <aside class="basket">
+                <div class="basket-header">
+                    <h2>Кошик</h2>
+                    <span id="basketCount">0</span>
+                </div>
+
+                <div id="basketProducts"></div>
+
+                <div class="basket-summary">
+                    <span>Всього товарів:</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="store.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+    {
+        "name": "Miu Miu - Satin Ballerinas",
+        "category": "shoe",
+        "amount": 5,
+        "image": "img/miu.jpg"
+    },
+    {
+        "name": "Saint Laurent - Opyum Pumps",
+        "category": "shoe",
+        "amount": 4,
+        "image": "img/opyum.jpg"
+    },
+    {
+        "name": "Christian Dior - J'Adior Slingback Pumps",
+        "category": "shoe",
+        "amount": 8,
+        "image": "img/dior.jpg"
+    },
+    {
+        "name": "Lavazza - Qualita Oro",
+        "category": "grocerie",
+        "amount": 6,
+        "image": "img/coffee.jpg"
+    },
+    {
+        "name": "Lindt - Excellence Dark Chocolate",
+        "category": "grocerie",
+        "amount": 7,
+        "image": "img/chocolate.jpg"
+    }
+]
