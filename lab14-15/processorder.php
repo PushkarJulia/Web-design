@@ -1,0 +1,30 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин автозапчастин - результат обробки замовлення</title>
+</head>
+
+<body>
+
+    <h1>Магазин автозапчастин</h1>
+
+    <h2>Результат обробки замовлення</h2>
+
+    <?php
+
+        date_default_timezone_set("Europe/Kyiv");
+
+    echo "Замовлення в процесі обробки";
+    echo "<br>";
+
+    echo "Замовлення оброблюється в ";
+    echo date("H:i:s, jS F, Y");
+
+    ?>
+
+    <p></p>
+
+    <a href="index.html">Повернутися до форми замовлення</a>
+
+</body>
+</html>
