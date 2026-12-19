@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин автозапчастин</title>
+</head>
+
+<body>
+<h1>Магазин автозапчастин</h1>
+<p>Форма замовлення</p>
+
+<form action="processorder.php" method="post">
+    <b>П. І. Пб. замовника:</b>
+    <input type="text" name="fam" size="40" required>
+
+    <br><br>
+
+    <table border="0">
+        <tr bgcolor="#cccccc">
+            <td align="center">Виріб</td>
+            <td align="center" width="150">Найменування</td>
+            <td align="center" width="20">Кількість</td>
+        </tr>
+
+        <tr>
+            <td align="center">Шини</td>
+            <td align="center">
+                <input type="text" name="tireqty" size="15">
+            </td>
+            <td align="center">
+                <input type="text" name="tireqtyc" size="3" maxlength="3">
+            </td>
+        </tr>
+
+        <tr>
+            <td align="center">Машинне мастило</td>
+            <td align="center">
+                <input type="text" name="oilty" size="15">
+            </td>
+            <td align="center">
+                <input type="text" name="oiltyc" size="3" maxlength="3">
+            </td>
+        </tr>
+
+        <tr>
+            <td align="center">Свічки запалювання</td>
+            <td align="center">
+                <input type="text" name="Sparkqty" size="15">
+            </td>
+            <td align="center">
+                <input type="text" name="Sparkqtyc" size="3" maxlength="3">
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <input type="submit" name="submit" value="Ввести замовлення">
+</form>
+
+<hr>
+
+<h2>Каталог "RENARD"</h2>
+<p><a href="register.php">Реєстрація користувача</a></p>
+<p><a href="login.php">Авторизація користувача</a></p>
+<p><a href="product.php">Додавання товару до каталогу</a></p>
+
+</body>
+</html>
