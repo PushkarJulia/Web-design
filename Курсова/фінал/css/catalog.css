@@ -1,0 +1,212 @@
+/* Основний блок каталогу */
+.catalog {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+}
+
+/* Заголовок каталогу */
+.catalog h1 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* Панель пошуку та сортування */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+/* Поля пошуку та сортування */
+.toolbar input,
+.toolbar select {
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: white;
+    outline: none;
+}
+
+/* Виділення активних полів панелі */
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: var(--orange);
+}
+
+/* Налаштування поля пошуку */
+.toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Власна стрілка у випадаючих списках */
+.toolbar select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ae6b3a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: pointer;
+}
+
+/* Кнопки фільтрації каталогу */
+.chip-btn {
+    padding: 11px 20px;
+}
+
+/* Сітка карток товарів */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+/* Оформлення карток товарів */
+.card {
+    position: relative;
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Ефект наведення на картки товарів */
+.card:hover {
+    border-color: var(--orange);
+    box-shadow: none;
+    outline: 3px solid var(--orange);
+}
+
+/* Блок із зображенням товару */
+.card-img {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    background: var(--beige);
+}
+
+/* Зображення товарів */
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Кнопка додавання товару в обране */
+.card-fav {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+}
+
+/* Розмір і вигляд іконки обраного */
+.card-fav svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: var(--brown);
+    stroke-width: 2;
+    margin: auto;
+}
+
+/* Активна іконка обраного */
+.card-fav.active svg {
+    fill: var(--orange);
+    stroke: var(--orange);
+}
+
+/* Інформація всередині картки товару */
+.card-body {
+    padding: 14px 16px 18px;
+}
+
+/* Категорія товару */
+.card-body small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Назва товару */
+.card-body h4 {
+    font-size: 15px;
+    margin: 2px 0 6px;
+}
+
+/* Ціна товару */
+.card .price {
+    color: var(--brown);
+    font-weight: 700;
+}
+
+/* Повідомлення про відсутність товарів */
+.empty {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--muted);
+}
+
+/* Розташування ціни та кнопки замовлення */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Ціна товару */
+.card-footer .price {
+    white-space: nowrap;
+}
+
+/* Кнопка замовлення */
+.order-btn {
+    height: 24px;
+    padding: 0 12px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Наведення на кнопку */
+.order-btn:hover {
+    background: var(--brown);
+}
+
+/* Повідомлення про завантаження каталогу та товару */
+.catalog-loading,
+.product-loading {
+    margin-top: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Приховування каталогу під час завантаження або помилки */
+.catalog[data-state="loading"] .products,
+.catalog[data-state="loading"] .empty,
+.catalog[data-state="error"] .products,
+.catalog[data-state="error"] .empty {
+    display: none;
+}
+
+/* Приховування картки товару під час завантаження або помилки */
+.product-page[data-state="loading"] .product-layout,
+.product-page[data-state="error"] .product-layout {
+    display: none;
+}
