@@ -1,0 +1,185 @@
+/* Основний блок слайдера */
+.slider {
+    position: relative;
+    height: 460px;
+    overflow: hidden;
+    background: var(--orange);
+}
+
+/* Налаштування окремих слайдів */
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Відображення активного слайда */
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Розміщення зображення на весь слайд */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Оформлення тексту на слайдері */
+.caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 12%;
+    color: white;
+    background: rgba(30, 15, 5, 0.55);
+}
+
+/* Заголовок слайда */
+.caption h2 {
+    font-size: clamp(26px, 5vw, 46px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+/* Текст слайда */
+.caption p {
+    font-size: 17px;
+    opacity: 0.95;
+}
+
+/* Оформлення кнопок слайдера */
+.caption .btn {
+    width: 220px;
+    padding: 12px 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Кнопки перемикання слайдів */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--brown);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Ефект наведення на кнопки слайдера */
+.arrow:hover {
+    background: white;
+}
+
+/* Розташування кнопки попереднього слайда */
+#prev {
+    left: 18px;
+}
+
+/* Розташування кнопки наступного слайда */
+#next {
+    right: 18px;
+}
+
+/* Розташування швидких категорій */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px 20px 0;
+}
+
+/* Інформаційний блок */
+.info {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 50px 20px 30px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Відступ заголовка в інформаційному блоці */
+.info .section-title {
+    margin-bottom: 14px;
+}
+
+/* Сітка категорій одягу */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+/* Картки категорій */
+.category {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Ефект наведення на картки категорій */
+.category:hover {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 2px var(--orange);
+}
+
+/* Зображення категорій */
+.category img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+/* Назви категорій */
+.category span {
+    display: block;
+    padding: 14px 16px 18px;
+    background: white;
+    color: var(--brown);
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Сітка переваг магазину */
+.advantages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* Картки переваг */
+.adv {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+}
+
+/* Заголовки карток переваг */
+.adv h3 {
+    color: var(--brown);
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+/* Текст карток переваг */
+.adv p {
+    font-size: 13px;
+    color: var(--muted);
+}
