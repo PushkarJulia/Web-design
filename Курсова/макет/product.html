@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENARD - Товар</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-current-page="product">
+
+    <!-- Шапка сайту -->
+    <header class="header">
+
+        <!-- Блок навігації -->
+        <nav class="nav">
+
+            <a href="index.html" class="nav-link" data-page="home">
+                Головна
+            </a>
+
+            <a href="catalog.html" class="nav-link active" data-page="catalog">
+                Каталог
+            </a>
+
+            <a href="#footer" class="nav-link">
+                Про нас
+            </a>
+
+            <a href="admin.html" class="nav-link hidden"
+               id="adminLink" data-page="admin">
+                Адмінпанель
+            </a>
+
+        </nav>
+
+        <!-- Логотип -->
+        <a href="index.html" class="logo" data-page="home">
+            RENARD
+        </a>
+
+        <!-- Іконки -->
+        <div class="icons">
+
+            <!-- Профіль користувача -->
+            <a href="#" class="icon-link" id="profileLink" title="Профіль">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 22c0-5 4-8 8-8s8 3 8 8z"/>
+                </svg>
+
+            </a>
+
+            <!-- Обране -->
+            <a href="#" class="icon-link" id="favLink" title="Обране">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21C4 14 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 6-10 13z"/>
+                </svg>
+
+                <span class="badge hidden" id="favCount">0</span>
+
+            </a>
+
+            <!-- Кошик -->
+            <a href="#" class="icon-link" id="cartLink" title="Кошик">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M1 2h4l3 13h12l3-9H6"/>
+                    <circle cx="9" cy="20" r="1.5"/>
+                    <circle cx="18" cy="20" r="1.5"/>
+                </svg>
+
+                <span class="badge hidden" id="cartCount">0</span>
+
+            </a>
+
+        </div>
+    </header>
+
+    <!-- Сторінка окремого товару -->
+    <section class="page active" id="page-product">
+
+        <div class="product-page">
+
+            <!-- Повернення до каталогу -->
+            <a href="catalog.html" class="back" id="backToCatalog">
+                &larr; Повернутися до каталогу
+            </a>
+
+            <!-- Розміщення зображення та інформації -->
+            <div class="product-layout">
+
+                <!-- Зображення товару -->
+                <img id="productImg" src="" alt="">
+
+                <!-- Інформація про товар -->
+                <div class="product-info">
+
+                    <!-- Категорія товару -->
+                    <span class="product-cat" id="productCat"></span>
+
+                    <!-- Назва товару -->
+                    <h1 id="productName"></h1>
+
+                    <!-- Ціна товару -->
+                    <p class="product-price" id="productPrice"></p>
+
+                    <!-- Опис товару -->
+                    <p class="product-desc" id="productDesc"></p>
+
+                    <!-- Вибір розміру -->
+                    <h3>Розмір</h3>
+
+                    <div class="sizes" id="sizes"></div>
+
+                    <!-- Кнопки взаємодії з товаром -->
+                    <div class="product-buttons">
+
+                        <!-- Додавання до кошика -->
+                        <button class="btn" id="addToCart">
+                            Додати до кошика
+                        </button>
+
+                        <!-- Додавання до обраного -->
+                        <button class="heart-btn" id="favBtn" title="Обране">
+
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 21C4 14 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 6-10 13z"/>
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Нижня частина сайту -->
+    <footer class="footer" id="footer">
+
+        <h3>RENARD - каталог одягу</h3>
+        <p>Юлія Пушкар | Варіант 13</p>
+        <p>Телефон: +380 (ХХ) ХХХ ХХХХ</p>
+        <p>Адреса: м. Місто, вул. Назва 00</p>
+
+    </footer>
+
+    <!-- Затемнення фону під час відкриття кошика -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Висувний кошик -->
+    <aside class="cart" id="cart">
+
+        <div class="cart-head">
+
+            <h3>Кошик</h3>
+
+            <button id="cartClose" aria-label="Закрити">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- Перелік товарів кошика -->
+        <div class="cart-items" id="cartItems"></div>
+
+        <!-- Загальна вартість -->
+        <div class="cart-foot">
+
+            <div class="cart-total">
+
+                <span>Разом</span>
+                <b id="cartTotal">0 грн</b>
+
+            </div>
+
+            <button class="btn btn-full" id="checkout">
+                Оформити замовлення
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- Сповіщення користувача -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Підключення JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

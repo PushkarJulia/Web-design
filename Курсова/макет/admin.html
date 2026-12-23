@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENARD - Адмінпанель</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-current-page="admin">
+
+    <!-- Шапка сайту -->
+    <header class="header">
+
+        <!-- Блок навігації -->
+        <nav class="nav">
+
+            <a href="index.html" class="nav-link" data-page="home">
+                Головна
+            </a>
+
+            <a href="catalog.html" class="nav-link" data-page="catalog">
+                Каталог
+            </a>
+
+            <a href="#footer" class="nav-link">
+                Про нас
+            </a>
+
+            <a href="admin.html" class="nav-link active hidden"
+               id="adminLink" data-page="admin">
+                Адмінпанель
+            </a>
+
+        </nav>
+
+        <!-- Логотип -->
+        <a href="index.html" class="logo" data-page="home">
+            RENARD
+        </a>
+
+        <!-- Іконки -->
+        <div class="icons">
+
+            <!-- Профіль користувача -->
+            <a href="#" class="icon-link" id="profileLink" title="Профіль">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 22c0-5 4-8 8-8s8 3 8 8z"/>
+                </svg>
+
+            </a>
+
+            <!-- Обране -->
+            <a href="#" class="icon-link" id="favLink" title="Обране">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21C4 14 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 6-10 13z"/>
+                </svg>
+
+                <span class="badge hidden" id="favCount">0</span>
+
+            </a>
+
+            <!-- Кошик -->
+            <a href="#" class="icon-link" id="cartLink" title="Кошик">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M1 2h4l3 13h12l3-9H6"/>
+                    <circle cx="9" cy="20" r="1.5"/>
+                    <circle cx="18" cy="20" r="1.5"/>
+                </svg>
+
+                <span class="badge hidden" id="cartCount">0</span>
+
+            </a>
+
+        </div>
+    </header>
+
+    <!-- Сторінка адміністратора -->
+    <section class="page active" id="page-admin">
+
+        <div class="catalog">
+
+            <h1>Адміністрування товарів</h1>
+
+            <!-- Форма додавання та редагування товарів -->
+            <form class="admin-form form" id="productForm">
+
+                <h2 id="adminFormTitle">Додати товар</h2>
+
+                <!-- Прихований ідентифікатор товару -->
+                <input type="hidden" id="editProductId">
+
+                <!-- Назва товару -->
+                <label for="adminName">
+                    Назва товару
+                </label>
+
+                <input type="text"
+                       id="adminName"
+                       required>
+
+                <!-- Категорія товару -->
+                <label for="adminCategory">
+                    Категорія
+                </label>
+
+                <select id="adminCategory" required>
+
+                    <option>Нова колекція</option>
+                    <option>Куртки</option>
+                    <option>Худі</option>
+                    <option>Светри</option>
+                    <option>Лонгсліви</option>
+                    <option>Футболки</option>
+                    <option>Сукні</option>
+                    <option>Спідниці</option>
+                    <option>Брюки</option>
+                    <option>Джинси</option>
+                    <option>Взуття</option>
+                    <option>Аксесуари</option>
+
+                </select>
+
+                <!-- Ціна товару -->
+                <label for="adminPrice">
+                    Ціна (грн)
+                </label>
+
+                <input type="number"
+                       id="adminPrice"
+                       min="1"
+                       required>
+
+                <!-- Зображення товару -->
+                <label for="adminImage">
+                    Шлях до зображення
+                </label>
+
+                <input type="text"
+                       id="adminImage"
+                       placeholder="img/product1.jpg"
+                       required>
+
+                <!-- Опис товару -->
+                <label for="adminDescription">
+                    Опис товару
+                </label>
+
+                <textarea id="adminDescription"
+                          rows="3"></textarea>
+
+                <!-- Доступні розміри -->
+                <label for="adminSizes">
+                    Розміри через кому
+                </label>
+
+                <input type="text"
+                       id="adminSizes"
+                       placeholder="S, M, L, XL">
+
+                <!-- Збереження товару -->
+                <button type="submit"
+                        class="btn"
+                        id="saveProductBtn">
+
+                    Зберегти товар
+
+                </button>
+
+                <!-- Скасування редагування -->
+                <button type="button"
+                        class="btn btn-secondary hidden"
+                        id="cancelEdit">
+
+                    Скасувати
+
+                </button>
+
+                <!-- Повідомлення про помилки -->
+                <p class="error" id="adminError"></p>
+
+            </form>
+
+            <!-- Перелік наявних товарів -->
+            <h2 class="section-title">
+                Список товарів
+            </h2>
+
+            <!-- Динамічне відображення товарів -->
+            <div class="admin-products" id="adminProducts"></div>
+
+        </div>
+
+    </section>
+
+    <!-- Нижня частина сайту -->
+    <footer class="footer" id="footer">
+
+        <h3>RENARD - каталог одягу</h3>
+        <p>Юлія Пушкар | Варіант 13</p>
+        <p>Телефон: +380 (ХХ) ХХХ ХХХХ</p>
+        <p>Адреса: м. Місто, вул. Назва 00</p>
+
+    </footer>
+
+    <!-- Затемнення фону під час відкриття кошика -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Висувний кошик -->
+    <aside class="cart" id="cart">
+
+        <div class="cart-head">
+
+            <h3>Кошик</h3>
+
+            <button id="cartClose" aria-label="Закрити">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- Перелік товарів кошика -->
+        <div class="cart-items" id="cartItems"></div>
+
+        <!-- Загальна вартість -->
+        <div class="cart-foot">
+
+            <div class="cart-total">
+
+                <span>Разом</span>
+                <b id="cartTotal">0 грн</b>
+
+            </div>
+
+            <button class="btn btn-full" id="checkout">
+                Оформити замовлення
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- Сповіщення користувача -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Підключення JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
