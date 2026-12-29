@@ -1,0 +1,164 @@
+:root {
+    --orange: #dd9446;
+    --brown: #ae6b3a;
+    --beige: #f5e1c2;
+    --bg: #fbf7f0;
+    --muted: #7a6a5a;
+    --line: #eadfce;
+    --radius: 16px;
+    --shadow: 0 6px 24px rgba(60, 35, 10, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: #543b2b;
+    font: 16px/1.5 Arial, sans-serif;
+}
+
+main {
+    width: min(510px, 92%);
+    margin: 8vh auto;
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+small {
+    color: var(--muted);
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+h1 {
+    color: var(--brown);
+    font-size: 26px;
+    margin: 6px 0 20px;
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+p {
+    margin: 14px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 14px;
+    font-weight: bold;
+}
+
+input {
+    background: var(--bg);
+    color: inherit;
+    width: 100%;
+    margin-top: 5px;
+    padding: 11px;
+    border: 1px solid #cfb99f;
+    border-radius: 8px;
+    font: inherit;
+}
+
+a {
+    color: #895126;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button,
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--orange);
+    color: #42250b;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    background: var(--brown);
+    color: white;
+    text-decoration: none;
+}
+
+.secondary {
+    background: var(--beige);
+    color: #633b20;
+}
+
+.secondary:hover {
+    background: #efd0a1;
+    color: #633b20;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav {
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+    padding-top: 20px;
+}
+
+nav a {
+    display: block;
+    padding: 7px 0;
+}
+
+.back {
+    display: block;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.result {
+    padding: 16px;
+    margin: 18px 0;
+    text-align: center;
+    background: var(--beige);
+    border-radius: 10px;
+    color: #714321;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.error {
+    color: #ae3039;
+}
+
+:focus-visible {
+    outline: 3px solid var(--brown);
+    outline-offset: 2px;
+}
+
+@media (max-width: 500px) {
+
+    main {
+        margin: 24px auto;
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
